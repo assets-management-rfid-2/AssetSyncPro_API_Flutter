@@ -25,8 +25,8 @@ class HomeScreen extends StatelessWidget {
                   mainAxisSpacing: 16,
                   padding: const EdgeInsets.all(8),
                   children: [
-                    _buildFeatureCard(context, 'RFID Reader', Icons.nfc, '/rfid'),
-                    _buildFeatureCard(context, 'Barcode Scanner', Icons.qr_code, '/barcode'),
+                    _buildFeatureCardWithImage(context, 'RFID Reader', 'assets/icons/rfid_icon.png', '/rfid'),
+                    _buildFeatureCard(context, 'Barcode Scanner', Icons.barcode_reader, '/barcode'),
                     _buildFeatureCard(context, 'QR Scanner', Icons.qr_code, '/qrscanner'),
                     _buildFeatureCard(context, 'NFC Reader', Icons.nfc, '/nfcreader'),
                     _buildFeatureCard(context, 'Capture Asset', Icons.camera_alt, '/capture'),
@@ -102,8 +102,8 @@ class HomeScreen extends StatelessWidget {
           ),
           // Add Drawer items (ListTiles)
           _buildDrawerItem(context, Icons.home, 'Home', '/'),
-          _buildDrawerItem(context, Icons.nfc, 'RFID Reader', '/rfid'),
-          _buildDrawerItem(context, Icons.qr_code, 'Barcode Scanner', '/barcode'),
+          _buildDrawerItemWithImage(context, 'assets/icons/rfid_icon.png', 'RFID Reader', '/rfid'),
+          _buildDrawerItem(context, Icons.barcode_reader, 'Barcode Scanner', '/barcode'),
           _buildDrawerItem(context, Icons.qr_code, 'QR Scanner', '/qrscanner'),
           _buildDrawerItem(context, Icons.nfc, 'NFC Reader', '/nfcreader'),
           _buildDrawerItem(context, Icons.camera_alt, 'Capture Asset', '/capture'),
@@ -119,6 +119,22 @@ class HomeScreen extends StatelessWidget {
           _buildDrawerItem(context, Icons.info, 'About Us', '/about'),
         ],
       ),
+    );
+  }
+
+  Widget _buildDrawerItemWithImage(BuildContext context, String imagePath, String title, String route) {
+    return ListTile(
+      leading: Image.asset(
+        imagePath,
+        width: 24,  // Adjust the size as needed
+        height: 24, // Adjust the size as needed
+      ),
+      title: Text(title),
+      onTap: () {
+        // Close the drawer and navigate to the selected page
+        Navigator.pop(context);
+        Navigator.pushNamed(context, route);
+      },
     );
   }
 
@@ -160,4 +176,34 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
+
+  Widget _buildFeatureCardWithImage(BuildContext context, String title, String imagePath, String route) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.pushNamed(context, route);
+      },
+      child: Card(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+        elevation: 8,
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Image.asset(
+                imagePath,
+                width: 40,  // Adjust the size as needed
+                height: 40, // Adjust the size as needed
+              ),
+              const SizedBox(height: 10),
+              Text(
+                title,
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
 }
