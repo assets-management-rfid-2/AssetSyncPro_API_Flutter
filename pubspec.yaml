@@ -37,7 +37,11 @@ dependencies:
   flutter_launcher_icons:
   flutter_spinkit:
   flutter_rfid_uhf_sts:
-  #flutter_nfc_reader: ^0.1.0
+  #flutter_nfc_reader:
+  #nfc_host_card_emulation:
+  nfc_manager:
+  flutter_nfc_kit:
+
   barcode_scan2:
   image_picker:
   excel:
@@ -45,7 +49,7 @@ dependencies:
 flutter_icons:
   android: true
   ios: false
-  image_path: "assets/touch-screen-rfid-scanner-icon.png" # Path to your app icon image
+  image_path: "assets/touch-screen-rfid-scanner-icon.png"
 
 dev_dependencies:
   flutter_test:
@@ -68,7 +72,6 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
-  # To add assets to your application, add an assets section, like this:
   assets:
     - assets/tayseer_logo.png
     - assets/icons/rfid_icon.png
