@@ -1,0 +1,163 @@
+import 'package:flutter/material.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Tayseer Asset Sync Pro'),
+      ),
+      drawer: _buildDrawer(context), // Add the Drawer here
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Responsive Layout: Flexible and Expanded to adapt the size of the widgets
+              Expanded(
+                child: GridView.count(
+                  crossAxisCount: MediaQuery.of(context).size.width > 600 ? 3 : 2,
+                  crossAxisSpacing: 16,
+                  mainAxisSpacing: 16,
+                  padding: const EdgeInsets.all(8),
+                  children: [
+                    _buildFeatureCard(context, 'RFID Reader', Icons.nfc, '/rfid'),
+                    _buildFeatureCard(context, 'Barcode Scanner', Icons.qr_code, '/barcode'),
+                    _buildFeatureCard(context, 'QR Scanner', Icons.qr_code, '/qrscanner'),
+                    _buildFeatureCard(context, 'NFC Reader', Icons.nfc, '/nfcreader'),
+                    _buildFeatureCard(context, 'Capture Asset', Icons.camera_alt, '/capture'),
+                    _buildFeatureCard(context, 'Export Data', Icons.file_download, '/export'),
+                    _buildFeatureCard(context, 'Sync Data', Icons.sync, '/sync'),
+//                    _buildFeatureCard(context, 'Products', Icons.category, '/products'),
+//                    _buildFeatureCard(context, 'Solutions', Icons.lightbulb, '/solutions'),
+//                    _buildFeatureCard(context, 'Events', Icons.event, '/events'),
+//                    _buildFeatureCard(context, 'Services', Icons.build, '/services'),
+//                    _buildFeatureCard(context, 'Clients', Icons.people, '/clients'),
+                    _buildFeatureCard(context, 'Contact Us', Icons.contact_mail, '/contact'),
+                    _buildFeatureCard(context, 'Help', Icons.help, '/help'),
+                    _buildFeatureCard(context, 'About Us', Icons.info, '/about'),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+// Method to build the drawer (flyout menu)
+  Widget _buildDrawer(BuildContext context) {
+    return Drawer(
+      child: ListView(
+        padding: EdgeInsets.zero,
+        children: <Widget>[
+          // Add a Drawer Header
+          DrawerHeader(
+            decoration: BoxDecoration(
+              color: Colors.orangeAccent,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Menu label
+                const Text(
+                  'Menu',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 24,
+                  ),
+                ),
+                const SizedBox(height: 10), // Spacing between the Menu label and the new label
+
+                // New label and image in a row
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // New label (left of the icon)
+                    const Expanded(
+                      child: Text(
+                        'Created By FTB for Tayseer!', // Replace with your desired text
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 14,
+                        ),
+                      ),
+                    ),
+                    // Image (icon) to the right
+                    Image.asset(
+                      'assets/tayseer_logo.png', // Replace with your image path
+                      width: 60, // Adjust the width and height as needed
+                      height: 60,
+                      fit: BoxFit.contain,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          // Add Drawer items (ListTiles)
+          _buildDrawerItem(context, Icons.home, 'Home', '/'),
+          _buildDrawerItem(context, Icons.nfc, 'RFID Reader', '/rfid'),
+          _buildDrawerItem(context, Icons.qr_code, 'Barcode Scanner', '/barcode'),
+          _buildDrawerItem(context, Icons.qr_code, 'QR Scanner', '/qrscanner'),
+          _buildDrawerItem(context, Icons.nfc, 'NFC Reader', '/nfcreader'),
+          _buildDrawerItem(context, Icons.camera_alt, 'Capture Asset', '/capture'),
+          _buildDrawerItem(context, Icons.file_download, 'Export Data', '/export'),
+          _buildDrawerItem(context, Icons.sync, 'Sync Data', '/sync'),
+//          _buildDrawerItem(context, Icons.category, 'Products', '/products'),
+//          _buildDrawerItem(context, Icons.lightbulb, 'Solutions', '/solutions'),
+//          _buildDrawerItem(context, Icons.event, 'Events', '/events'),
+//          _buildDrawerItem(context, Icons.build, 'Services', '/services'),
+          //_buildDrawerItem(context, Icons.people, 'Clients', '/clients'),
+          _buildDrawerItem(context, Icons.contact_mail, 'Contact Us', '/contact'),
+          _buildDrawerItem(context, Icons.help, 'Help', '/help'),
+          _buildDrawerItem(context, Icons.info, 'About Us', '/about'),
+        ],
+      ),
+    );
+  }
+
+  // Method to build a drawer item
+  Widget _buildDrawerItem(BuildContext context, IconData icon, String title, String route) {
+    return ListTile(
+      leading: Icon(icon),
+      title: Text(title),
+      onTap: () {
+        // Close the drawer and navigate to the selected page
+        Navigator.pop(context);
+        Navigator.pushNamed(context, route);
+      },
+    );
+  }
+
+  // Method to build feature cards for the dashboard
+  Widget _buildFeatureCard(BuildContext context, String title, IconData icon, String route) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.pushNamed(context, route);
+      },
+      child: Card(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+        elevation: 8,
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 40, color: Colors.blue),
+              const SizedBox(height: 10),
+              Text(
+                title,
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
