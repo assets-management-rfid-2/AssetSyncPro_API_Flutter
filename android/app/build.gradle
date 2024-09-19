@@ -37,6 +37,15 @@ android {
             signingConfig = signingConfigs.debug
         }
     }
+    repositories {
+        flatDir {
+            dirs 'libs'
+        }
+    }
+}
+
+dependencies {
+    implementation(name: 'USDKLibrary-v2.3.0214', ext: 'aar')
 }
 
 flutter {

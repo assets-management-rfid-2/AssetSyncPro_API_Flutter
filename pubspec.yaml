@@ -37,6 +37,7 @@ dependencies:
   flutter_launcher_icons:
   flutter_spinkit:
   flutter_rfid_uhf_sts:
+  #flutter_nfc_reader: ^0.1.0
   barcode_scan2:
   image_picker:
   excel:
