@@ -1,0 +1,17 @@
+import 'package:flutter/material.dart';
+
+class SolutionsScreen extends StatelessWidget {
+  const SolutionsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Solutions'),
+      ),
+      body: const Center(
+        child: Text('Solutions Screen'),
+      ),
+    );
+  }
+}
