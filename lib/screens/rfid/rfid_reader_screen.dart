@@ -1,6 +1,5 @@
+import 'package:assetsyncpro/services/rfid/rfid_service.dart'; // Import the RFID service
 import 'package:flutter/material.dart';
-
-import '../../services/rfid/rfid_service.dart'; // Import the RFID service
 
 class RFIDReaderScreen extends StatefulWidget {
   const RFIDReaderScreen({Key? key}) : super(key: key);
@@ -22,61 +21,61 @@ class _RFIDReaderScreenState extends State<RFIDReaderScreen> {
       appBar: AppBar(
         title: const Text('RFID Reader'),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Enter a name for the Excel file to export RFID tags:',
-              style: TextStyle(fontSize: 16),
-            ),
-            const SizedBox(height: 8),
-
-            TextField(
-              controller: _fileNameController,
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(),
-                hintText: 'Enter Excel file name',
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Enter a name for the Excel file to export RFID tags:',
+                style: TextStyle(fontSize: 16),
               ),
-            ),
-            const SizedBox(height: 16),
+              const SizedBox(height: 8),
 
-            ElevatedButton(
-              onPressed: _exportToExcel,
-              child: const Text('Export to Excel'),
-            ),
-            const SizedBox(height: 16),
-
-            ElevatedButton(
-              onPressed: _toggleReading,
-              child: Text(_isReading ? 'Stop Reading' : 'Start Reading'),
-            ),
-            const SizedBox(height: 16),
-
-            // Scan Information: Number of tags and total
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  children: [
-                    const Text('Number of tags'),
-                    Text('$uniqueTags', style: const TextStyle(fontSize: 24)),
-                  ],
+              TextField(
+                controller: _fileNameController,
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                  hintText: 'Enter Excel file name',
                 ),
-                Column(
-                  children: [
-                    const Text('Total'),
-                    Text('$totalTags', style: const TextStyle(fontSize: 24)),
-                  ],
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
+              ),
+              const SizedBox(height: 16),
 
-            // Table to Display RFID Results
-            Expanded(
-              child: _rfidResults.isEmpty
+              ElevatedButton(
+                onPressed: _exportToExcel,
+                child: const Text('Export to Excel'),
+              ),
+              const SizedBox(height: 16),
+
+              ElevatedButton(
+                onPressed: _toggleReading,
+                child: Text(_isReading ? 'Stop Reading' : 'Start Reading'),
+              ),
+              const SizedBox(height: 16),
+
+              // Scan Information: Number of tags and total
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    children: [
+                      const Text('Number of tags'),
+                      Text('$uniqueTags', style: const TextStyle(fontSize: 24)),
+                    ],
+                  ),
+                  Column(
+                    children: [
+                      const Text('Total'),
+                      Text('$totalTags', style: const TextStyle(fontSize: 24)),
+                    ],
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+
+              // Table to Display RFID Results
+              _rfidResults.isEmpty
                   ? const Center(child: Text('No RFID tags found'))
                   : DataTable(
                       columns: const [
@@ -92,8 +91,8 @@ class _RFIDReaderScreenState extends State<RFIDReaderScreen> {
                               ]))
                           .toList(),
                     ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

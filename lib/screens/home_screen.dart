@@ -40,11 +40,6 @@ class HomeScreen extends StatelessWidget {
                         context, 'Export Data', Icons.file_download, '/export'),
                     _buildFeatureCard(
                         context, 'Sync Data', Icons.sync, '/sync'),
-//                    _buildFeatureCard(context, 'Products', Icons.category, '/products'),
-//                    _buildFeatureCard(context, 'Solutions', Icons.lightbulb, '/solutions'),
-//                    _buildFeatureCard(context, 'Events', Icons.event, '/events'),
-//                    _buildFeatureCard(context, 'Services', Icons.build, '/services'),
-//                    _buildFeatureCard(context, 'Clients', Icons.people, '/clients'),
                     _buildFeatureCard(
                         context, 'Contact Us', Icons.contact_mail, '/contact'),
                     _buildFeatureCard(context, 'Help', Icons.help, '/help'),
@@ -60,7 +55,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-// Method to build the drawer (flyout menu)
+  // Method to build the drawer (flyout menu)
   Widget _buildDrawer(BuildContext context) {
     return Drawer(
       child: ListView(
@@ -125,15 +120,21 @@ class HomeScreen extends StatelessWidget {
           _buildDrawerItem(
               context, Icons.file_download, 'Export Data', '/export'),
           _buildDrawerItem(context, Icons.sync, 'Sync Data', '/sync'),
-//          _buildDrawerItem(context, Icons.category, 'Products', '/products'),
-//          _buildDrawerItem(context, Icons.lightbulb, 'Solutions', '/solutions'),
-//          _buildDrawerItem(context, Icons.event, 'Events', '/events'),
-//          _buildDrawerItem(context, Icons.build, 'Services', '/services'),
-          //_buildDrawerItem(context, Icons.people, 'Clients', '/clients'),
           _buildDrawerItem(
               context, Icons.contact_mail, 'Contact Us', '/contact'),
           _buildDrawerItem(context, Icons.help, 'Help', '/help'),
           _buildDrawerItem(context, Icons.info, 'About Us', '/about'),
+          // Add the Sign Out item here
+          ListTile(
+            leading: const Icon(Icons.logout),
+            title: const Text('Sign Out'),
+            onTap: () {
+              // Close the drawer
+              Navigator.pop(context);
+              // Navigate to the login page
+              Navigator.pushReplacementNamed(context, '/login');
+            },
+          ),
         ],
       ),
     );
