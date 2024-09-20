@@ -1,55 +1,66 @@
-import 'package:flutter/services.dart';
-import 'package:excel/excel.dart';
 import 'dart:io';
 
+import 'package:excel/excel.dart'; // Excel handling
+import 'package:path/path.dart'; // Path handling for file saving
+
 class RFIDService {
-  static const MethodChannel _channel = MethodChannel('dev.ftbp.rfid/reader');
-
-  // Start reading RFID tags
-  static void startReading(Function(String) onRFIDRead) async {
-    try {
-      String tag = await _channel.invokeMethod('startReading');
-      onRFIDRead(tag);  // Call the callback when a tag is read
-    } on PlatformException catch (e) {
-      print("Error starting RFID reading: ${e.message}");
-    }
+  // Simulate start reading
+  static Future<void> startReading(Function(String) onTagRead) async {
+    // Simulate reading tags
+    onTagRead('EPC1234567890');
+    onTagRead('EPC0987654321');
+    onTagRead('EPC5678901234');
   }
 
-  // Stop reading RFID tags
-  static void stopReading() async {
-    try {
-      await _channel.invokeMethod('stopReading');
-    } on PlatformException catch (e) {
-      print("Error stopping RFID reading: ${e.message}");
-    }
+  // Stop reading (simulate)
+  static Future<void> stopReading() async {
+    // Add stop reading logic if needed
   }
 
-  // Export RFID results to an Excel file
-  static void exportToExcel(String fileName, List<String> rfidResults) {
-    var excel = Excel.createExcel();
-    Sheet sheetObject = excel['RFID Data'];
+  // Export the RFID data to an Excel file at the specified folder URI
+  static Future<void> exportToExcelUri(
+      Uri folderUri, String fileName, List<String> rfidResults) async {
+    try {
+      // Create a new Excel document
+      var excel = Excel.createExcel();
 
-    // Add header row using TextCellValue for each cell
-    sheetObject.appendRow([
-      TextCellValue('EPC'),
-      TextCellValue('Count'),
-      TextCellValue('RSSI'),
-    ]);
+      // Access the first sheet (Sheet1) of the Excel file
+      Sheet sheetObject = excel['Sheet1'];
 
-    // Add RFID results
-    for (String tag in rfidResults) {
-      // Simulated count and RSSI for now (you should fetch these from the SDK)
+      // Add headers to the Excel file (EPC, Count, RSSI)
       sheetObject.appendRow([
-        TextCellValue(tag),
-        IntCellValue(1), // Simulated count
-        IntCellValue(75), // Simulated RSSI
+        TextCellValue('EPC'),
+        TextCellValue('Count'),
+        TextCellValue('RSSI'),
       ]);
-    }
 
-    // Save the file to device storage
-    var fileBytes = excel.save();
-    File("/storage/emulated/0/$fileName.xlsx")
-      ..createSync(recursive: true)
-      ..writeAsBytesSync(fileBytes!);
+      // Add the RFID tag results to the Excel file
+      for (var tag in rfidResults) {
+        sheetObject.appendRow([
+          TextCellValue(tag), // EPC value
+          IntCellValue(
+              1), // Example count value (can be modified to actual count)
+          IntCellValue(70), // Example RSSI value (simulated for now)
+        ]);
+      }
+
+      // Convert the folder URI path to a normal file system path
+      String path = Uri.decodeFull(folderUri.path);
+      String filePath = join(path, fileName);
+
+      // Save the Excel file bytes
+      List<int>? fileBytes = excel.save();
+
+      // Write the Excel file to the specified path
+      if (fileBytes != null) {
+        File(filePath)
+          ..createSync(recursive: true)
+          ..writeAsBytesSync(fileBytes);
+      } else {
+        throw 'Error: Could not save the Excel file.';
+      }
+    } catch (e) {
+      throw 'Error saving Excel file: $e';
+    }
   }
 }
