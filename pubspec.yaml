@@ -73,5 +73,5 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/tayseer_logo.png
+    - assets/logos/tayseer_logo.png
     - assets/icons/rfid_icon.png

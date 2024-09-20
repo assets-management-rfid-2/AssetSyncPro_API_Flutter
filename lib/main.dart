@@ -1,22 +1,21 @@
-import 'package:flutter/material.dart';
-import 'package:assetsyncpro/screens/splash_screen.dart';
-import 'package:assetsyncpro/screens/home_screen.dart';
-import 'package:assetsyncpro/screens/functions/rfid_reader_screen.dart';
-import 'package:assetsyncpro/screens/functions/barcode_scanner_screen.dart';
-import 'package:assetsyncpro/screens/functions/asset_capture_screen.dart';
-import 'package:assetsyncpro/screens/functions/export_data_screen.dart';
-import 'package:assetsyncpro/screens/functions/settings_screen.dart';
-import 'package:assetsyncpro/screens/functions/qr_scanner_screen.dart';
-import 'package:assetsyncpro/screens/functions/nfc_reader_screen.dart';
+import 'package:assetsyncpro/screens/_utils/export_data_screen.dart';
+import 'package:assetsyncpro/screens/app/about_us_screen.dart';
+import 'package:assetsyncpro/screens/app/clients_screen.dart';
+import 'package:assetsyncpro/screens/app/contact_us_screen.dart';
+import 'package:assetsyncpro/screens/app/events_screen.dart';
+import 'package:assetsyncpro/screens/app/help_screen.dart';
 // Import the newly created screens
-import 'package:assetsyncpro/screens/products_screen.dart';
-import 'package:assetsyncpro/screens/events_screen.dart';
-import 'package:assetsyncpro/screens/services_screen.dart';
-import 'package:assetsyncpro/screens/clients_screen.dart';
-import 'package:assetsyncpro/screens/solutions_screen.dart';
-import 'package:assetsyncpro/screens/about_us_screen.dart';
-import 'package:assetsyncpro/screens/contact_us_screen.dart';
-import 'package:assetsyncpro/screens/help_screen.dart';
+import 'package:assetsyncpro/screens/app/products_screen.dart';
+import 'package:assetsyncpro/screens/app/services_screen.dart';
+import 'package:assetsyncpro/screens/app/settings_screen.dart';
+import 'package:assetsyncpro/screens/app/solutions_screen.dart';
+import 'package:assetsyncpro/screens/barcode/barcode_scanner_screen.dart';
+import 'package:assetsyncpro/screens/camera/camera_capture_screen.dart';
+import 'package:assetsyncpro/screens/nfc/nfc_reader_screen.dart';
+import 'package:assetsyncpro/screens/qr/qr_scanner_screen.dart';
+import 'package:assetsyncpro/screens/rfid/rfid_reader_screen.dart';
+import 'package:assetsyncpro/screens/splash_screen.dart';
+import 'package:flutter/material.dart';
 
 void main() {
   runApp(const AssetSyncProApp());
@@ -42,7 +41,7 @@ class AssetSyncProApp extends StatelessWidget {
         '/export': (context) => const ExportDataScreen(),
         '/sync': (context) => const SettingsScreen(),
         '/contact': (context) => const ContactUsScreen(),
-        '/about': (context) => AboutUsScreen(),
+        '/about': (context) => const AboutUsScreen(),
         '/products': (context) => const ProductsScreen(),
         '/events': (context) => const EventsScreen(),
         '/services': (context) => const ServicesScreen(),

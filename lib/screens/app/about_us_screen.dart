@@ -9,14 +9,14 @@ class AboutUsScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('About Us'),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
+      body: const Padding(
+        padding: EdgeInsets.all(16.0),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Company Name
-              const Text(
+              Text(
                 'Find The Best Program',
                 style: TextStyle(
                   fontSize: 24,
@@ -24,9 +24,9 @@ class AboutUsScreen extends StatelessWidget {
                   color: Colors.blueAccent,
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
               // Company Overview
-              const Text(
+              Text(
                 'We are a technology startup committed to delivering innovative solutions that simplify and enhance everyday life. '
                     'At Find The Best Program, our mission is to leverage cutting-edge technologies to provide reliable, high-quality software products and services.',
                 style: TextStyle(
@@ -34,34 +34,34 @@ class AboutUsScreen extends StatelessWidget {
                   height: 1.5,
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
               // Company Vision
-              const Text(
+              Text(
                 'Our Vision',
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              const SizedBox(height: 8),
-              const Text(
+              SizedBox(height: 8),
+              Text(
                 'To become a leading provider of software solutions that empower businesses and individuals to achieve their goals with efficiency and ease.',
                 style: TextStyle(
                   fontSize: 16,
                   height: 1.5,
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
               // Company Mission
-              const Text(
+              Text(
                 'Our Mission',
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              const SizedBox(height: 8),
-              const Text(
+              SizedBox(height: 8),
+              Text(
                 'We aim to deliver tailored software products that meet the unique needs of our clients, using a customer-centric approach to ensure satisfaction and success. '
                     'Our focus is on continuous innovation, quality, and support.',
                 style: TextStyle(
@@ -69,17 +69,17 @@ class AboutUsScreen extends StatelessWidget {
                   height: 1.5,
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
               // Contact Information
-              const Text(
+              Text(
                 'Contact Us',
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              const SizedBox(height: 8),
-              const Text(
+              SizedBox(height: 8),
+              Text(
                 'Email: contact@ftbp.com\n'
                     'Phone: +123-456-7890\n'
                     'Address: 123 Tech Park, Innovation City, Techland',

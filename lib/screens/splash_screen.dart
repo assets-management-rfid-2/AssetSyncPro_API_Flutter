@@ -51,7 +51,7 @@ class _SplashScreenState extends State<SplashScreen> {
             const SizedBox(
               width: 100,
               height: 100,
-              child: const SpinKitFadingCircle(
+              child: SpinKitFadingCircle(
                 color: Colors.blue,
                 size: 50.0,
               ),

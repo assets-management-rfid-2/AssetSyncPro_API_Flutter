@@ -58,7 +58,7 @@ class HomeScreen extends StatelessWidget {
         children: <Widget>[
           // Add a Drawer Header
           DrawerHeader(
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               color: Colors.orangeAccent,
             ),
             child: Column(
