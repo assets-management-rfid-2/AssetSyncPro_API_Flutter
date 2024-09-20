@@ -7,7 +7,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Tayseer Asset Sync Pro'),
+        title: const Text('Asset Sync Pro'),
       ),
       drawer: _buildDrawer(context), // Add the Drawer here
       body: Padding(
@@ -20,26 +20,36 @@ class HomeScreen extends StatelessWidget {
               // Responsive Layout: Flexible and Expanded to adapt the size of the widgets
               Expanded(
                 child: GridView.count(
-                  crossAxisCount: MediaQuery.of(context).size.width > 600 ? 3 : 2,
+                  crossAxisCount:
+                      MediaQuery.of(context).size.width > 600 ? 3 : 2,
                   crossAxisSpacing: 16,
                   mainAxisSpacing: 16,
                   padding: const EdgeInsets.all(8),
                   children: [
-                    _buildFeatureCardWithImage(context, 'RFID Reader', 'assets/icons/rfid_icon.png', '/rfid'),
-                    _buildFeatureCard(context, 'Barcode Scanner', Icons.barcode_reader, '/barcode'),
-                    _buildFeatureCard(context, 'QR Scanner', Icons.qr_code, '/qrscanner'),
-                    _buildFeatureCard(context, 'NFC Reader', Icons.nfc, '/nfcreader'),
-                    _buildFeatureCard(context, 'Capture Asset', Icons.camera_alt, '/capture'),
-                    _buildFeatureCard(context, 'Export Data', Icons.file_download, '/export'),
-                    _buildFeatureCard(context, 'Sync Data', Icons.sync, '/sync'),
+                    _buildFeatureCardWithImage(context, 'RFID Reader',
+                        'assets/icons/rfid_icon.png', '/rfid'),
+                    _buildFeatureCard(context, 'Barcode Scanner',
+                        Icons.barcode_reader, '/barcode'),
+                    _buildFeatureCard(
+                        context, 'QR Scanner', Icons.qr_code, '/qrscanner'),
+                    _buildFeatureCard(
+                        context, 'NFC Reader', Icons.nfc, '/nfcreader'),
+                    _buildFeatureCard(
+                        context, 'Capture Asset', Icons.camera_alt, '/capture'),
+                    _buildFeatureCard(
+                        context, 'Export Data', Icons.file_download, '/export'),
+                    _buildFeatureCard(
+                        context, 'Sync Data', Icons.sync, '/sync'),
 //                    _buildFeatureCard(context, 'Products', Icons.category, '/products'),
 //                    _buildFeatureCard(context, 'Solutions', Icons.lightbulb, '/solutions'),
 //                    _buildFeatureCard(context, 'Events', Icons.event, '/events'),
 //                    _buildFeatureCard(context, 'Services', Icons.build, '/services'),
 //                    _buildFeatureCard(context, 'Clients', Icons.people, '/clients'),
-                    _buildFeatureCard(context, 'Contact Us', Icons.contact_mail, '/contact'),
+                    _buildFeatureCard(
+                        context, 'Contact Us', Icons.contact_mail, '/contact'),
                     _buildFeatureCard(context, 'Help', Icons.help, '/help'),
-                    _buildFeatureCard(context, 'About Us', Icons.info, '/about'),
+                    _buildFeatureCard(
+                        context, 'About Us', Icons.info, '/about'),
                   ],
                 ),
               ),
@@ -72,7 +82,9 @@ class HomeScreen extends StatelessWidget {
                     fontSize: 24,
                   ),
                 ),
-                const SizedBox(height: 10), // Spacing between the Menu label and the new label
+                const SizedBox(
+                    height:
+                        10), // Spacing between the Menu label and the new label
 
                 // New label and image in a row
                 Row(
@@ -90,7 +102,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                     // Image (icon) to the right
                     Image.asset(
-                      'assets/tayseer_logo.png', // Replace with your image path
+                      'assets/logos/tayseer_logo.png', // Replace with your image path
                       width: 60, // Adjust the width and height as needed
                       height: 60,
                       fit: BoxFit.contain,
@@ -102,19 +114,24 @@ class HomeScreen extends StatelessWidget {
           ),
           // Add Drawer items (ListTiles)
           _buildDrawerItem(context, Icons.home, 'Home', '/'),
-          _buildDrawerItemWithImage(context, 'assets/icons/rfid_icon.png', 'RFID Reader', '/rfid'),
-          _buildDrawerItem(context, Icons.barcode_reader, 'Barcode Scanner', '/barcode'),
+          _buildDrawerItemWithImage(
+              context, 'assets/icons/rfid_icon.png', 'RFID Reader', '/rfid'),
+          _buildDrawerItem(
+              context, Icons.barcode_reader, 'Barcode Scanner', '/barcode'),
           _buildDrawerItem(context, Icons.qr_code, 'QR Scanner', '/qrscanner'),
           _buildDrawerItem(context, Icons.nfc, 'NFC Reader', '/nfcreader'),
-          _buildDrawerItem(context, Icons.camera_alt, 'Capture Asset', '/capture'),
-          _buildDrawerItem(context, Icons.file_download, 'Export Data', '/export'),
+          _buildDrawerItem(
+              context, Icons.camera_alt, 'Capture Asset', '/capture'),
+          _buildDrawerItem(
+              context, Icons.file_download, 'Export Data', '/export'),
           _buildDrawerItem(context, Icons.sync, 'Sync Data', '/sync'),
 //          _buildDrawerItem(context, Icons.category, 'Products', '/products'),
 //          _buildDrawerItem(context, Icons.lightbulb, 'Solutions', '/solutions'),
 //          _buildDrawerItem(context, Icons.event, 'Events', '/events'),
 //          _buildDrawerItem(context, Icons.build, 'Services', '/services'),
           //_buildDrawerItem(context, Icons.people, 'Clients', '/clients'),
-          _buildDrawerItem(context, Icons.contact_mail, 'Contact Us', '/contact'),
+          _buildDrawerItem(
+              context, Icons.contact_mail, 'Contact Us', '/contact'),
           _buildDrawerItem(context, Icons.help, 'Help', '/help'),
           _buildDrawerItem(context, Icons.info, 'About Us', '/about'),
         ],
@@ -122,11 +139,12 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDrawerItemWithImage(BuildContext context, String imagePath, String title, String route) {
+  Widget _buildDrawerItemWithImage(
+      BuildContext context, String imagePath, String title, String route) {
     return ListTile(
       leading: Image.asset(
         imagePath,
-        width: 24,  // Adjust the size as needed
+        width: 24, // Adjust the size as needed
         height: 24, // Adjust the size as needed
       ),
       title: Text(title),
@@ -139,7 +157,8 @@ class HomeScreen extends StatelessWidget {
   }
 
   // Method to build a drawer item
-  Widget _buildDrawerItem(BuildContext context, IconData icon, String title, String route) {
+  Widget _buildDrawerItem(
+      BuildContext context, IconData icon, String title, String route) {
     return ListTile(
       leading: Icon(icon),
       title: Text(title),
@@ -152,7 +171,8 @@ class HomeScreen extends StatelessWidget {
   }
 
   // Method to build feature cards for the dashboard
-  Widget _buildFeatureCard(BuildContext context, String title, IconData icon, String route) {
+  Widget _buildFeatureCard(
+      BuildContext context, String title, IconData icon, String route) {
     return GestureDetector(
       onTap: () {
         Navigator.pushNamed(context, route);
@@ -168,7 +188,8 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 10),
               Text(
                 title,
-                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                style:
+                    const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
             ],
           ),
@@ -177,7 +198,8 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildFeatureCardWithImage(BuildContext context, String title, String imagePath, String route) {
+  Widget _buildFeatureCardWithImage(
+      BuildContext context, String title, String imagePath, String route) {
     return GestureDetector(
       onTap: () {
         Navigator.pushNamed(context, route);
@@ -191,13 +213,14 @@ class HomeScreen extends StatelessWidget {
             children: [
               Image.asset(
                 imagePath,
-                width: 40,  // Adjust the size as needed
+                width: 40, // Adjust the size as needed
                 height: 40, // Adjust the size as needed
               ),
               const SizedBox(height: 10),
               Text(
                 title,
-                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                style:
+                    const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
             ],
           ),
@@ -205,5 +228,4 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
-
 }
