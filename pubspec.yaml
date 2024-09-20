@@ -45,6 +45,11 @@ dependencies:
   barcode_scan2:
   image_picker:
   excel:
+  intl:
+  path_provider:
+  permission_handler:
+  file_picker:
+  android_intent_plus:
 
 flutter_icons:
   android: true
