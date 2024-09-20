@@ -1,7 +1,9 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'home_screen.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+
+import 'home_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -33,7 +35,7 @@ class _SplashScreenState extends State<SplashScreen> {
             const SizedBox(height: 20),
             // Add the logo
             Image.asset(
-              'assets/tayseer_logo.png', // Path to your logo image
+              'assets/logos/tayseer_logo.png', // Path to your logo image
               width: 150,
               height: 150,
             ),
